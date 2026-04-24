@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>136X Gold Miner | Day 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "DM Sans", sans-serif; background: #000; color: #fff; }
+
+    .navbar {
+      background: #000; border-bottom: 1px solid #222;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 32px; gap: 18px; flex-wrap: wrap;
+    }
+    .brand { font-family: "Syne", sans-serif; font-weight: 800; color: #C9A84C; letter-spacing: 2px; font-size: 13px; }
+    .days { display: flex; gap: 6px; flex-wrap: wrap; }
+    .day-link {
+      text-decoration: none; font-size: 12px; padding: 6px 12px;
+      border: 1px solid transparent; border-radius: 3px; color: #888;
+    }
+    .day-link.active { color: #fff; border-color: #C9A84C; }
+    .day-link.live { position: relative; padding-right: 36px; }
+    .live-badge {
+      position: absolute; right: 7px; top: 1px; background: #e53e3e;
+      color: #fff; font-size: 8px; font-weight: 700; padding: 2px 5px; border-radius: 3px;
+    }
+
+    .hero {
+      background: radial-gradient(ellipse at top, #0d1f3c 0%, #000 70%);
+      text-align: center; padding: 50px 20px 36px;
+    }
+    .day-label { font-size: 11px; letter-spacing: 3px; color: #C9A84C; text-transform: uppercase; margin-bottom: 6px; }
+    .day-date { color: #555; font-size: 11px; margin-bottom: 20px; }
+    h1 {
+      font-family: "Syne", sans-serif; font-weight: 800; line-height: 1.1;
+      font-size: clamp(30px, 6.5vw, 48px); margin-bottom: 24px;
+    }
+    h1 .gold { color: #C9A84C; }
+    .stats-row {
+      max-width: 560px; margin: 0 auto; border: 1px solid #222; border-radius: 4px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .stat { padding: 12px 8px; border-right: 1px solid #222; }
+    .stat:last-child { border-right: none; }
+    .val { font-family: "Syne", sans-serif; color: #C9A84C; font-size: 20px; font-weight: 700; }
+    .lbl { color: #666; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    .video-wrap {
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #player {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .reveal-shell { background: #000; padding: 24px 20px; }
+    .reveal-box {
+      display: none; max-width: 960px; margin: 0 auto;
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.05));
+      border: 1px solid rgba(201,168,76,0.4); border-radius: 4px;
+      padding: 28px 24px; text-align: center;
+    }
+    .reveal-box.visible { display: block; animation: fadeIn 0.6s ease; }
+    .reveal-box h3 { font-family: "Syne", sans-serif; color: #C9A84C; margin-bottom: 8px; font-size: 20px; }
+    .reveal-box p { color: #bbb; line-height: 1.6; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .content-wrap { background: #fff; }
+    .article {
+      max-width: 960px; margin: 0 auto; color: #111; padding: 54px 24px;
+    }
+    .by-line {
+      display: inline-block; background: #C9A84C; color: #fff; padding: 4px 10px;
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .article h2 {
+      font-family: "Syne", sans-serif; font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800; line-height: 1.2; margin-bottom: 20px;
+    }
+    .article p { color: #444; line-height: 1.8; margin-bottom: 16px; font-size: 15px; }
+    .section-head {
+      color: #C9A84C; font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; font-weight: 700; margin: 34px 0 12px;
+    }
+
+    .quote-box {
+      background: #1a1400; border-left: 4px solid #C9A84C;
+      padding: 20px 24px; margin: 30px 0;
+    }
+    .quote-box .big { font-family: "Syne", sans-serif; color: #C9A84C; font-size: 48px; font-weight: 800; line-height: 1; }
+    .quote-box .small-head { color: #C9A84C; font-weight: 700; margin: 8px 0 4px; }
+    .quote-box p { color: #aaa; margin: 0; }
+
+    .day-nav {
+      background: #000; border-top: 1px solid #1a1a1a;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 24px;
+    }
+    .day-nav a {
+      text-decoration: none; text-transform: uppercase; letter-spacing: 1px;
+      font-size: 12px; color: #888; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .day-nav span { color: #C9A84C; }
+
+    @media (max-width: 760px) {
+      .navbar { justify-content: center; }
+      .stats-row { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid #222; }
+      .stat:last-child { border-bottom: none; }
+      .day-nav { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">136X GOLD MINER</div>
+    <div class="days">
+      <a class="day-link active" href="Test_3_day1.html">DAY 1</a>
+      <a class="day-link" href="day2.html">DAY 2</a>
+      <a class="day-link" href="#">DAY 3</a>
+      <a class="day-link live" href="#">DAY 4 <span class="live-badge">LIVE</span></a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="day-label">DAY 1 OF 4</div>
+    <div class="day-date">APRIL 15, 2026</div>
+    <h1>THE <span class="gold">GREATEST</span> GOLD BULL MARKET OF OUR LIFETIME IS JUST GETTING STARTED</h1>
+    <div class="stats-row">
+      <div class="stat"><div class="val">$4,777</div><div class="lbl">Gold Spot Price</div></div>
+      <div class="stat"><div class="val">1,000+</div><div class="lbl">Metric Tons Bought</div></div>
+      <div class="stat"><div class="val">136</div><div class="lbl">The Number That Changes Everything</div></div>
+    </div>
+  </header>
+
+  <section class="video-wrap">
+    <iframe
+      id="player"
+      width="560"
+      height="315"
+      src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&playsinline=1&start=2"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </section>
+
+  <section class="reveal-shell">
+    <p id="videoError" style="display:none;max-width:960px;margin:0 auto 14px;color:#ff8080;">
+      Video embed is blocked in this context. Open directly on
+      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" style="color:#C9A84C;">YouTube</a>.
+    </p>
+    <div class="reveal-box" id="revealBox">
+      <h3>You've unlocked Day 2</h3>
+      <p>Thanks for watching. Day 2 is now available — discover the number that makes every traditional gold miner obsolete.</p>
+    </div>
+  </section>
+
+  <section class="content-wrap">
+    <article class="article">
+      <span class="by-line">BY ROBERT KIYOSAKI · CHAPTER 1 OF 4</span>
+      <h2>WHY I BELIEVE GOLD IS HEADED TO PRICES MOST PEOPLE THINK ARE IMPOSSIBLE</h2>
+      <p>I've been called crazy for my gold predictions before. In 2002 I told people gold would hit $1,000 an ounce. It was trading at $300. People laughed.</p>
+      <div class="section-head">THE SETUP</div>
+      <p>Gold went up 65% in 2025. That's not normal. That's a signal. Gold mining stocks did even better — nearly doubling over the same period.</p>
+      <div class="section-head">WHY NOW</div>
+      <p>Central banks purchased more gold in the last three years than at any point since the U.S. left the gold standard in 1971. China. India. Russia. Turkey. Dozens of smaller nations. All adding to reserves at record pace.</p>
+      <div class="section-head">WHAT I'M ABOUT TO SHARE WITH YOU</div>
+      <p>I started the Venture Network because I have more private deals cross my desk than I could possibly manage myself. Tomorrow, I'm going to introduce you to a number.</p>
+      <div class="quote-box">
+        <div class="big">136</div>
+        <div class="small-head">REMEMBER IT.</div>
+        <p>Because when I explain what it means — you're going to understand why I'm putting my name behind this opportunity with full conviction.</p>
+      </div>
+      <p style="color:#777">See you tomorrow. — Robert Kiyosaki</p>
+    </article>
+  </section>
+
+  <nav class="day-nav">
+    <a href="Test_3_index.html"><span>←</span> HOME</a>
+    <a href="day2.html">DAY 2 <span>→</span></a>
+  </nav>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player;
+    let watchedSeconds = 0;
+    let revealShown = false;
+    let playbackInterval = null;
+    const YOUTUBE_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+
+    function getYouTubeVideoId(url) {
+      const match = url.match(/[?&]v=([^&]+)/);
+      return match ? match[1] : '';
+    }
+
+    function onYouTubeIframeAPIReady() {
+      const videoId = getYouTubeVideoId(YOUTUBE_URL);
+      player = new YT.Player('player', {
+        events: {
+          onStateChange: onPlayerStateChange,
+          onError: function () {
+            document.getElementById('videoError').style.display = 'block';
+          }
+        }
+      });
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        if (!playbackInterval) {
+          playbackInterval = setInterval(function () {
+            watchedSeconds += 1;
+            if (watchedSeconds >= 10 && !revealShown) {
+              revealShown = true;
+              document.getElementById('revealBox').classList.add('visible');
+            }
+          }, 1000);
+        }
+      } else {
+        clearInterval(playbackInterval);
+        playbackInterval = null;
+      }
+    }
+  </script>
+</body>
+</html>

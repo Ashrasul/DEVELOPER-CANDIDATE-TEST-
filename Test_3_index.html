@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>136X Gold Miner | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "DM Sans", sans-serif; background: #0a0a0a; color: #fff; }
+    a { color: inherit; }
+
+    .top-bar {
+      background: #C9A84C; color: #000; text-align: center;
+      padding: 10px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;
+    }
+
+    .navbar {
+      background: #000; border-bottom: 1px solid #222;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 32px; gap: 18px; flex-wrap: wrap;
+    }
+    .brand { font-family: "Syne", sans-serif; font-weight: 800; color: #C9A84C; letter-spacing: 2px; font-size: 13px; }
+    .days { display: flex; gap: 6px; flex-wrap: wrap; }
+    .day-link {
+      text-decoration: none; font-size: 12px; padding: 6px 12px;
+      border: 1px solid transparent; border-radius: 3px; color: #888;
+    }
+    .day-link.active { color: #fff; border-color: #C9A84C; }
+    .day-link.live { position: relative; padding-right: 36px; }
+    .live-badge {
+      position: absolute; right: 7px; top: 1px; background: #e53e3e;
+      color: #fff; font-size: 8px; font-weight: 700; padding: 2px 5px; border-radius: 3px;
+    }
+
+    .hero {
+      background: radial-gradient(ellipse at top, #0d1f3c 0%, #000 70%);
+      text-align: center; padding: 70px 20px 55px;
+    }
+    .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #C9A84C; margin-bottom: 10px; }
+    .sub-eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 24px; }
+    h1 {
+      font-family: "Syne", sans-serif; font-weight: 800; line-height: 1.1;
+      font-size: clamp(34px, 7vw, 56px); margin-bottom: 14px;
+    }
+    h1 .quote { color: #C9A84C; font-style: italic; display: block; }
+    .hero p {
+      max-width: 620px; margin: 0 auto 30px; color: rgba(255, 255, 255, 0.66);
+      line-height: 1.7; font-size: 15px;
+    }
+
+    .stats-row {
+      max-width: 760px; margin: 0 auto 30px; border: 1px solid #222; border-radius: 4px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat { padding: 14px 8px; border-right: 1px solid #222; }
+    .stat:last-child { border-right: none; }
+    .val { font-family: "Syne", sans-serif; color: #C9A84C; font-size: 22px; font-weight: 700; }
+    .lbl { color: #666; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    .countdown-wrap { margin-bottom: 26px; }
+    .countdown-lbl { font-size: 11px; letter-spacing: 2px; color: #888; text-transform: uppercase; margin-bottom: 12px; }
+    .countdown { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .cd-unit { min-width: 76px; padding: 12px 14px; border: 1px solid #333; border-radius: 4px; background: #0d0d0d; }
+    .cd-num { font-family: "Syne", sans-serif; font-size: 28px; font-weight: 700; line-height: 1; }
+    .cd-lbl { margin-top: 5px; font-size: 9px; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+    .cd-sep { font-family: "Syne", sans-serif; color: #C9A84C; font-size: 27px; line-height: 56px; }
+
+    .briefing { background: #f5f5f0; padding: 56px 20px; }
+    .briefing h2 {
+      color: #333; text-align: center; margin-bottom: 28px;
+      font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    }
+    .day-cards {
+      max-width: 1060px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .day-card { background: #fff; padding: 22px; border-top: 3px solid transparent; border-radius: 2px; }
+    .day-card .tag { font-size: 10px; font-weight: 700; color: #C9A84C; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .day-card .date { font-size: 11px; color: #999; margin-bottom: 10px; }
+    .day-card h3 { color: #111; font-size: 14px; line-height: 1.45; margin-bottom: 14px; }
+    .read-link { color: #C9A84C; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .active-card { background: #1a1400; border-top-color: #C9A84C; }
+    .active-card h3 { color: #fff; }
+    .funding-badge {
+      display: inline-block; background: #e53e3e; color: #fff; font-size: 9px;
+      letter-spacing: 1px; font-weight: 700; padding: 2px 6px; border-radius: 2px; margin-bottom: 8px;
+    }
+
+    footer {
+      background: #000; border-top: 1px solid #141414; text-align: center;
+      color: #444; padding: 30px 16px; font-size: 11px; line-height: 1.8;
+    }
+    .footer-brand { color: #C9A84C; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid #222; }
+      .day-cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .navbar { justify-content: center; }
+      .stats-row { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid #222; }
+      .stat:last-child { border-bottom: none; }
+      .day-cards { grid-template-columns: 1fr; }
+      .cd-sep { display: none; }
+      .countdown { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">⚠ GET IN BEFORE JUNE 1ST, 2026 — PRE-IPO SHARES ARE FILLING FAST</div>
+
+  <nav class="navbar">
+    <div class="brand">136X GOLD MINER</div>
+    <div class="days">
+      <a class="day-link active" href="Test_3_day1.html">DAY 1</a>
+      <a class="day-link" href="day2.html">DAY 2</a>
+      <a class="day-link" href="#">DAY 3</a>
+      <a class="day-link live" href="#">DAY 4 <span class="live-badge">LIVE</span></a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">EXCLUSIVE RESEARCH EVENT · 4-DAY SERIES</div>
+    <div class="sub-eyebrow">A KIYOSAKI RESEARCH EVENT</div>
+    <h1>CLAIM PRE-IPO SHARES OF THIS TINY <span class="quote">"136X Gold Miner"</span></h1>
+    <p>A tiny company has discovered how to extract gold from the waste stream of the AI revolution — at 136 times the yield of traditional mining.</p>
+
+    <div class="stats-row">
+      <div class="stat"><div class="val">$4,777</div><div class="lbl">Gold Spot Price</div></div>
+      <div class="stat"><div class="val">136X</div><div class="lbl">Yield vs. Traditional</div></div>
+      <div class="stat"><div class="val">Pre-IPO</div><div class="lbl">Before Public</div></div>
+      <div class="stat"><div class="val">Jun 1</div><div class="lbl">Deadline</div></div>
+    </div>
+
+    <div class="countdown-wrap">
+      <div class="countdown-lbl">PRESENTATION GOES LIVE</div>
+      <div class="countdown">
+        <div class="cd-unit"><div class="cd-num" id="days">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="hours">00</div><div class="cd-lbl">Hrs</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="mins">00</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="secs">00</div><div class="cd-lbl">Sec</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="briefing">
+    <h2>YOUR 4-DAY BRIEFING</h2>
+    <div class="day-cards">
+      <article class="day-card">
+        <div class="tag">DAY 1</div>
+        <div class="date">April 15, 2026</div>
+        <h3>The Greatest Gold Bull Market of Our Lifetime Is Just Getting Started</h3>
+        <a class="read-link" href="Test_3_day1.html">READ NOW →</a>
+      </article>
+      <article class="day-card">
+        <div class="tag">DAY 2</div>
+        <div class="date">April 16, 2026</div>
+        <h3>136X — The Number That Makes Every Traditional Gold Miner Obsolete</h3>
+        <a class="read-link" href="day2.html">READ NOW →</a>
+      </article>
+      <article class="day-card">
+        <div class="tag">DAY 3</div>
+        <div class="date">April 17, 2026</div>
+        <h3>Why I'm Putting My Name Behind This</h3>
+        <a class="read-link" href="#">READ NOW →</a>
+      </article>
+      <article class="day-card active-card">
+        <div class="funding-badge">FUNDING OPEN</div>
+        <div class="tag">DAY 4</div>
+        <div class="date">April 18, 2026</div>
+        <h3>The Door Is Open — Full Reveal &amp; Pre-IPO Access</h3>
+        <a class="read-link" href="#">WATCH &amp; INVEST →</a>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">136X GOLD MINER — A Kiyosaki Research Event</div>
+    <p>A publication of Kiyosaki Research. Educational content only, not investment advice.</p>
+    <p>© 2026 Kiyosaki Research. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function updateCountdown() {
+      const target = new Date('2026-06-01T00:00:00');
+      const now = new Date();
+      let diff = target - now;
+      if (diff < 0) diff = 0;
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
