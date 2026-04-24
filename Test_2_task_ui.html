@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trial 2 Task UI</title>
+</head>
+<body>
+  <h1>Task List</h1>
+
+  <input id="taskTitle" type="text" placeholder="New task title" />
+  <button id="addTaskBtn">Add Task</button>
+
+  <p id="message"></p>
+  <ul id="taskList"></ul>
+
+  <script>
+    const API_BASE = 'http://localhost:3000';
+    const taskListEl = document.getElementById('taskList');
+    const taskTitleEl = document.getElementById('taskTitle');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const messageEl = document.getElementById('message');
+
+    function showMessage(text, isError = false) {
+      messageEl.textContent = text;
+      messageEl.style.color = isError ? 'red' : 'green';
+    }
+
+    async function loadTasks() {
+      try {
+        const res = await fetch(`${API_BASE}/tasks`);
+        const data = await res.json();
+
+        taskListEl.innerHTML = '';
+        (data.tasks || []).forEach((task) => {
+          const li = document.createElement('li');
+          li.textContent = `${task.title} [${task.status}] `;
+
+          const doneBtn = document.createElement('button');
+          doneBtn.textContent = 'Mark done';
+          doneBtn.disabled = task.status === 'done';
+          doneBtn.addEventListener('click', () => markDone(task.id));
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.textContent = 'Delete';
+          deleteBtn.addEventListener('click', () => deleteTask(task.id));
+
+          li.appendChild(doneBtn);
+          li.appendChild(deleteBtn);
+          taskListEl.appendChild(li);
+        });
+      } catch (error) {
+        showMessage('Failed to load tasks', true);
+      }
+    }
+
+    async function addTask() {
+      const title = taskTitleEl.value.trim();
+      if (!title) {
+        showMessage('Please enter a task title', true);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/tasks`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showMessage(data.message || 'Failed to create task', true);
+          return;
+        }
+
+        taskTitleEl.value = '';
+        showMessage('Task created');
+        await loadTasks();
+      } catch (error) {
+        showMessage('Failed to create task', true);
+      }
+    }
+
+    async function markDone(id) {
+      try {
+        const res = await fetch(`${API_BASE}/tasks/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'done' }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showMessage(data.message || 'Failed to update task', true);
+          return;
+        }
+
+        showMessage('Task marked as done');
+        await loadTasks();
+      } catch (error) {
+        showMessage('Failed to update task', true);
+      }
+    }
+
+    async function deleteTask(id) {
+      try {
+        const res = await fetch(`${API_BASE}/tasks/${id}`, {
+          method: 'DELETE',
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showMessage(data.message || 'Failed to delete task', true);
+          return;
+        }
+
+        showMessage('Task deleted');
+        await loadTasks();
+      } catch (error) {
+        showMessage('Failed to delete task', true);
+      }
+    }
+
+    addTaskBtn.addEventListener('click', addTask);
+    loadTasks();
+  </script>
+</body>
+</html>
